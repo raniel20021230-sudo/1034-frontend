@@ -1,0 +1,189 @@
+﻿:root {
+  --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+}
+
+.main-container {
+  overflow: hidden;
+}
+
+.main-container,
+.main-container * {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  outline: 0;
+}
+
+.main-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  min-height: 100vh;
+}
+.flex-row-c {
+  position: relative;
+  width: 714px;
+  height: 44px;
+  margin: 45px 0 0 64px;
+  z-index: 5;
+}
+.frame {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 10px;
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  top: 0;
+  left: 0;
+  padding: 10px 10px 10px 10px;
+  background: #52b3b4;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.arrow-left-fill {
+  flex-shrink: 0;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/jqw4CANkTz.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 2;
+}
+.admin {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 34px;
+  top: 10px;
+  left: 600px;
+  color: #000000;
+  font-family: Inria Sans, var(--default-font-family);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 5;
+}
+.rectangle {
+  position: relative;
+  width: 1236px;
+  height: 855px;
+  margin: 38px 0 0 103px;
+  font-size: 0px;
+  background: #248daa;
+  z-index: 3;
+  overflow: visible auto;
+  border-radius: 12px;
+}
+.login-history {
+  display: block;
+  position: relative;
+  height: 29px;
+  margin: 259px 0 0 85px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 4;
+}
+.rectangle-1 {
+  position: relative;
+  width: 1074px;
+  height: 501px;
+  margin: 8px 0 0 85px;
+  background: #d9d9d9;
+  z-index: 9;
+  overflow: visible auto;
+}
+.rectangle-2 {
+  position: relative;
+  width: 19px;
+  height: 248px;
+  margin: 39px 0 0 1054px;
+  background: #969090;
+  z-index: 13;
+}
+.rectangle-3 {
+  position: absolute;
+  width: 176px;
+  height: 49px;
+  top: 87px;
+  left: 373px;
+  background: #d9d9d9;
+  z-index: 7;
+  border-radius: 10px;
+}
+.products {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 29px;
+  top: 10px;
+  left: 20px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 8;
+}
+.rectangle-4 {
+  position: absolute;
+  width: 176px;
+  height: 49px;
+  top: 88px;
+  left: 691px;
+  background: #d9d9d9;
+  z-index: 10;
+  border-radius: 10px;
+}
+.users {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 29px;
+  top: 9px;
+  left: 48px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 12;
+}
+.rectangle-5 {
+  position: absolute;
+  width: 1440px;
+  height: 1024px;
+  top: 0;
+  left: 0;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/fKU9qf04TZ.png)
+    no-repeat center;
+  background-size: cover;
+}

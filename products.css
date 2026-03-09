@@ -1,0 +1,2835 @@
+﻿:root {
+  --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+}
+
+/* Modal Styles */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  margin: 5% auto;
+  padding: 0;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.3s ease;
+}
+
+.modal-header {
+  background: linear-gradient(180deg, #228019, #89cc82);
+  padding: 25px;
+  border-radius: 15px 15px 0 0;
+  color: white;
+  border-bottom: 3px solid #40d4b7;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-family: var(--default-font-family);
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.modal-body {
+  padding: 30px;
+  display: flex;
+  gap: 20px;
+  min-height: 250px;
+}
+
+.modal-image {
+  width: 200px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.modal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.modal-info p {
+  margin: 12px 0;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.modal-info strong {
+  color: #228019;
+  font-weight: 800;
+}
+
+.modal-close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  z-index: 10000;
+  transition: transform 0.2s ease;
+}
+
+.modal-close:hover {
+  transform: scale(1.2);
+}
+
+.modal-add-btn {
+  background: linear-gradient(135deg, #4ee793, #40d4b7);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: flex-start;
+  margin-top: 15px;
+}
+
+.modal-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(78, 231, 147, 0.4);
+}
+
+.modal-add-btn:active {
+  transform: translateY(0);
+}
+
+/* Cart Notification Modal */
+.cart-modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 400px;
+}
+
+.cart-modal-content {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border-left: 5px solid #4ee793;
+  animation: slideUp 0.3s ease;
+  position: relative;
+}
+
+.cart-modal-content .modal-close {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+}
+
+#cartMessage {
+  margin: 0 0 20px 0;
+  font-family: var(--default-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  color: #228019;
+  text-align: center;
+}
+
+.cart-close-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4ee793;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-close-btn:hover {
+  background: #40d4b7;
+  transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translate(-50%, -60%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+/* Checkout Modal Styles */
+.checkout-modal-content {
+  width: 95%;
+  max-width: 500px;
+}
+
+.checkout-body {
+  flex-direction: column;
+  padding: 30px;
+}
+
+.checkout-items {
+  margin-bottom: 25px;
+}
+
+.checkout-items h3 {
+  margin-top: 0;
+  color: #228019;
+  font-family: var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0e0e0;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  color: #333;
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+}
+
+.checkout-total {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 2px solid #40d4b7;
+  font-size: 18px;
+  color: #228019;
+  font-family: var(--default-font-family);
+  text-align: right;
+}
+
+.checkout-proceed-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #228019, #40d4b7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.checkout-proceed-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(34, 128, 25, 0.4);
+}
+
+/* Payment Method Modal */
+.payment-modal-content {
+  width: 95%;
+  max-width: 500px;
+}
+
+.payment-body {
+  padding: 30px;
+  flex-direction: column;
+}
+
+.payment-options {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.payment-option {
+  flex: 1;
+  min-width: 180px;
+  padding: 20px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #f9f9f9;
+}
+
+.payment-option:hover {
+  border-color: #40d4b7;
+  background: #f0fffe;
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(64, 212, 183, 0.3);
+}
+
+.payment-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.gcash-icon {
+  background: linear-gradient(135deg, #4ee793, #228019);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: white;
+}
+
+.gcash-icon::before {
+  content: "GC";
+  font-weight: 800;
+  font-family: var(--default-font-family);
+}
+
+.paymaya-icon {
+  background: linear-gradient(135deg, #40d4b7, #228019);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  color: white;
+}
+
+.paymaya-icon::before {
+  content: "PM";
+  font-weight: 800;
+  font-family: var(--default-font-family);
+}
+
+.payment-option h3 {
+  margin-top: 0;
+  color: #228019;
+  font-family: var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.payment-option p {
+  margin: 8px 0 0 0;
+  font-size: 12px;
+  color: #666;
+  font-family: var(--default-font-family);
+}
+
+/* Customer Info Modal */
+.customer-modal-content {
+  width: 95%;
+  max-width: 500px;
+}
+
+.customer-body {
+  padding: 30px;
+  flex-direction: column;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  color: #228019;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  color: #333;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #40d4b7;
+  box-shadow: 0 0 5px rgba(64, 212, 183, 0.3);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.payment-method-display {
+  background: #f0fffe;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #40d4b7;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  color: #228019;
+}
+
+.submit-order-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #4ee793, #40d4b7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(78, 231, 147, 0.4);
+}
+
+/* Order Confirmation Modal */
+.confirmation-modal-content {
+  width: 95%;
+  max-width: 450px;
+  text-align: center;
+}
+
+.confirmation-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #4ee793, #40d4b7);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: white;
+  font-weight: 800;
+  margin: -40px auto 20px;
+  box-shadow: 0 4px 12px rgba(78, 231, 147, 0.4);
+}
+
+.confirmation-body {
+  padding: 30px;
+  background: #ffffff;
+}
+
+.confirmation-body p {
+  margin: 10px 0;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  color: #666;
+}
+
+.order-details {
+  background: #f0fffe;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border: 1px solid #40d4b7;
+  text-align: left;
+}
+
+.order-details p {
+  margin: 8px 0;
+  font-size: 14px;
+  font-family: var(--default-font-family);
+}
+
+.order-details strong {
+  color: #228019;
+}
+
+.confirmation-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #228019, #40d4b7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+}
+
+.confirmation-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(34, 128, 25, 0.4);
+}
+
+.main-container {
+  overflow: hidden;
+}
+
+.main-container,
+.main-container * {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  outline: 0;
+}
+
+.main-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: linear-gradient(180deg, #ffffff, #204b2b);
+  overflow: hidden;
+  min-height: 100vh;
+}
+.flex-row-fe {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+  padding: 0 20px;
+  z-index: 148;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.frame {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 10px;
+  position: absolute;
+  width: 78px;
+  height: 44px;
+  top: 0;
+  left: 0;
+  padding: 10px 10px 10px 10px;
+  background: #52b3b4;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.arrow-left-fill {
+  flex-shrink: 0;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/6U9TJ4VEQT.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 2;
+}
+.round-home {
+  flex-shrink: 0;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/2AngJfY2gz.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 3;
+}
+.cart-outline {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  top: 18px;
+  left: 1243px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/QmOx2DpxHy.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 148;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cart-outline:hover {
+  transform: scale(1.1);
+}
+.rectangle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 80px;
+  margin: 20px auto 0;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/eA6Fu4sdhx.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 5;
+  border-radius: 15px;
+}
+.products-title {
+  flex-shrink: 0;
+  position: relative;
+  height: 29px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 29px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 5;
+}
+.flex-row-e {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  z-index: 41;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 0 20px;
+}
+.frame-1 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 18;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.caqksdsl-ac-uf-ql {
+  position: relative;
+  width: 183px;
+  height: 183px;
+  margin: 8px 0 0 60px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/KAxceFmHV1.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 149;
+  border-radius: 21px;
+}
+.egg-plant {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 0 0 0 126px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 22;
+}
+.group {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 23;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 25;
+}
+.rectangle-2 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 24;
+  border-radius: 5px;
+}
+.group-3 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 19;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 21;
+}
+.rectangle-4 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 20;
+  border-radius: 10px;
+}
+.rectangle-5 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 26;
+  border-radius: 5px;
+}
+.price {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 27;
+}
+.peso-line {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 121px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/uu0YcBsD6u.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 28;
+}
+.frame-6 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 470px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 29;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.images {
+  position: relative;
+  width: 124px;
+  height: 165px;
+  margin: 19px 0 0 92px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/prAQjdWAVR.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 39;
+  border-radius: 18px;
+}
+.okra {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 7px 0 0 136px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 33;
+}
+.group-7 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 34;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-8 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 36;
+}
+.rectangle-9 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 35;
+  border-radius: 5px;
+}
+.group-a {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 30;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-b {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 32;
+}
+.rectangle-c {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 31;
+  border-radius: 10px;
+}
+.rectangle-d {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 37;
+  border-radius: 5px;
+}
+.price-e {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 139px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 38;
+}
+.peso-line-f {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 126px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/cMyak5bXzX.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 40;
+}
+.frame-10 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 957px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 41;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.afbbfaeaaadac {
+  position: relative;
+  width: 209px;
+  height: 157px;
+  margin: 24px 0 0 49px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/PgUvq7chRo.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 51;
+  border-radius: 19px;
+}
+.ampalaya {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 10px 0 0 126px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 45;
+}
+.group-11 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 46;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-12 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 48;
+}
+.rectangle-13 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 47;
+  border-radius: 5px;
+}
+.group-14 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 42;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-15 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 44;
+}
+.rectangle-16 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 43;
+  border-radius: 10px;
+}
+.rectangle-17 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 49;
+  border-radius: 5px;
+}
+.price-18 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 50;
+}
+.clarity-peso-line {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 122px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/1mnbbkEkXp.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 52;
+}
+.flex-row-cded {
+  position: relative;
+  width: 1265px;
+  height: 326px;
+  margin: 130px 0 0 108px;
+  z-index: 65;
+}
+.frame-19 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 65;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.patola {
+  position: relative;
+  width: 223px;
+  height: 168px;
+  margin: 12px 0 0 48px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/39RAHU8X6N.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 150;
+  border-radius: 23px;
+}
+.patola-luffa {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 8px 0 0 108px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 69;
+}
+.group-1a {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 39px 0 0 119px;
+  font-size: 0px;
+  z-index: 70;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-1b {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 72;
+}
+.rectangle-1c {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 71;
+  border-radius: 5px;
+}
+.group-1d {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 66;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-1e {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 68;
+}
+.rectangle-1f {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 67;
+  border-radius: 10px;
+}
+.rectangle-20 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 73;
+  border-radius: 5px;
+}
+.price-21 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 74;
+}
+.clarity-peso-line-22 {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 122px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/F6VOcrTNfr.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 75;
+}
+.frame-23 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 464px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 6;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.png-xq-png {
+  position: relative;
+  width: 172px;
+  height: 172px;
+  margin: 12px 0 0 68px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/iYEiZHtOhS.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 16;
+  border-radius: 13px;
+}
+.malongay-moringa {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 7px 0 0 76px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 10;
+}
+.group-24 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 11;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-25 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 13;
+}
+.rectangle-26 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 12;
+  border-radius: 5px;
+}
+.group-27 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 7;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-28 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 9;
+}
+.rectangle-29 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 8;
+  border-radius: 10px;
+}
+.rectangle-2a {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 14;
+  border-radius: 5px;
+}
+.price-2b {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 15;
+}
+.clarity-peso-line-2c {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 122px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/xoqWsCqnyn.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 17;
+}
+.frame-2d {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 958px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 53;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.empty {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 11px 0 0 63px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/H2CqKfmtM7.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 63;
+  border-radius: 20px;
+}
+.alugbati-spinach {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 0 0 0 87px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 57;
+}
+.group-2e {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 58;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-2f {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 60;
+}
+.rectangle-30 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 59;
+  border-radius: 5px;
+}
+.group-31 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 54;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-32 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 56;
+}
+.rectangle-33 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 55;
+  border-radius: 10px;
+}
+.rectangle-34 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 61;
+  border-radius: 5px;
+}
+.price-35 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 62;
+}
+.clarity-peso-line-36 {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 121px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/dsBv2A1fFo.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 64;
+}
+.flex-row-ca {
+  position: relative;
+  width: 1265px;
+  height: 326px;
+  margin: 143px 0 0 108px;
+  z-index: 100;
+}
+.frame-37 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 76;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.download {
+  position: relative;
+  width: 215px;
+  height: 161px;
+  margin: 20px 0 0 46px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/5N5hQYT7PP.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 86;
+  border-radius: 18px;
+}
+.kangkong {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 8px 0 0 113px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 80;
+}
+.group-38 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 38px 0 0 119px;
+  font-size: 0px;
+  z-index: 81;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-39 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 83;
+}
+.rectangle-3a {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 82;
+  border-radius: 5px;
+}
+.group-3b {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 77;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-3c {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 79;
+}
+.rectangle-3d {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 78;
+  border-radius: 10px;
+}
+.rectangle-3e {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 84;
+  border-radius: 5px;
+}
+.price-3f {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 85;
+}
+.clarity-peso-line-40 {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  top: 221px;
+  left: 122px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/2WeNAcs7fU.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 87;
+}
+.frame-41 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 464px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 88;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.download-42 {
+  position: relative;
+  width: 246px;
+  height: 163px;
+  margin: 29px 0 0 31px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/u7gi9eo5m3.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 98;
+  border-radius: 17px;
+}
+.upo-bottle-gourd {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: -1px 0 0 84px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 92;
+}
+.group-43 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 93;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-44 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 95;
+}
+.rectangle-45 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 94;
+  border-radius: 5px;
+}
+.group-46 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 89;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-47 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 91;
+}
+.rectangle-48 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 90;
+  border-radius: 10px;
+}
+.rectangle-49 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 96;
+  border-radius: 5px;
+}
+.price-4a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 97;
+}
+.vector {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/Muduaw8H8U.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 99;
+}
+.frame-4b {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 958px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 100;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.received {
+  position: relative;
+  width: 170px;
+  height: 171px;
+  margin: 20px 0 0 70px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/39Lnstz17X.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 110;
+  border-radius: 18px;
+}
+.saba {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 0 0 0 138px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 104;
+}
+.group-4c {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 105;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-4d {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 107;
+}
+.rectangle-4e {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 106;
+  border-radius: 5px;
+}
+.group-4f {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 101;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-50 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 103;
+}
+.rectangle-51 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 102;
+  border-radius: 10px;
+}
+.rectangle-52 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 108;
+  border-radius: 5px;
+}
+.price-53 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 109;
+}
+.vector-54 {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/uG6SzYiazY.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 111;
+}
+.flex-row {
+  position: relative;
+  width: 1265px;
+  height: 326px;
+  margin: 143px 0 0 108px;
+  z-index: 136;
+}
+.frame-55 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 136;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.latundan {
+  position: relative;
+  width: 271px;
+  height: 174px;
+  margin: 17px 0 0 18px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/KQzBHdGtcb.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 146;
+  border-radius: 20px;
+}
+.latundant {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: -3px 0 0 116px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 140;
+}
+.group-56 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 39px 0 0 119px;
+  font-size: 0px;
+  z-index: 141;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-57 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 143;
+}
+.rectangle-58 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 142;
+  border-radius: 5px;
+}
+.group-59 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 137;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-5a {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 139;
+}
+.rectangle-5b {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 138;
+  border-radius: 10px;
+}
+.rectangle-5c {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 144;
+  border-radius: 5px;
+}
+.price-5d {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 145;
+}
+.vector-5e {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/C5BhO3NSob.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 147;
+}
+.frame-5f {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 464px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 124;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.images-60 {
+  position: relative;
+  width: 243px;
+  height: 136px;
+  margin: 42px 0 0 33px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/mvhTEATrSc.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 135;
+  border-radius: 18px;
+}
+.sayote {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 13px 0 0 127px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 128;
+}
+.group-61 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 129;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-62 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 131;
+}
+.rectangle-63 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 130;
+  border-radius: 5px;
+}
+.group-64 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 125;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-65 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 127;
+}
+.rectangle-66 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 126;
+  border-radius: 10px;
+}
+.rectangle-67 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 132;
+  border-radius: 5px;
+}
+.price-68 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 133;
+}
+.vector-69 {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/j2zwKkjK7W.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 134;
+}
+.frame-6a {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 958px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 112;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.download-6b {
+  position: relative;
+  width: 208px;
+  height: 138px;
+  margin: 46px 0 0 53px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/uCZ80CVFL6.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 123;
+  border-radius: 20px;
+}
+.product {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 7px 0 0 126px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 116;
+}
+.group-6c {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 117;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-6d {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 119;
+}
+.rectangle-6e {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 118;
+  border-radius: 5px;
+}
+.group-6f {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 113;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-70 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 115;
+}
+.rectangle-71 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 114;
+  border-radius: 10px;
+}
+.rectangle-72 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 120;
+  border-radius: 5px;
+}
+.price-73 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 121;
+}
+.vector-74 {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/aWeCJpPwHt.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 122;
+}
+.flex-row-fe-75 {
+  position: relative;
+  width: 1265px;
+  height: 326px;
+  margin: 143px 0 0 108px;
+  z-index: 175;
+}
+.frame-76 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 0;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 151;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.images-77 {
+  position: relative;
+  width: 227px;
+  height: 151px;
+  margin: 21px 0 0 40px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/9LwPLTL9ju.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 162;
+  border-radius: 15px;
+}
+.ginger {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 19px 0 0 126px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 155;
+}
+.group-78 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 156;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-79 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 158;
+}
+.rectangle-7a {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 157;
+  border-radius: 5px;
+}
+.group-7b {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 152;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-7c {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 154;
+}
+.rectangle-7d {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 153;
+  border-radius: 10px;
+}
+.rectangle-7e {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 159;
+  border-radius: 5px;
+}
+.price-7f {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 160;
+}
+.vector-80 {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/Pq5AfQmgae.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 161;
+}
+.frame-81 {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 464px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 163;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.download-82 {
+  position: relative;
+  width: 166px;
+  height: 166px;
+  margin: 21px 0 0 77px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/mBuD6fvTGc.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 174;
+  border-radius: 12px;
+}
+.garlic {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 4px 0 0 126px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 167;
+}
+.group-83 {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 168;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-84 {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 170;
+}
+.rectangle-85 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 169;
+  border-radius: 5px;
+}
+.group-86 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 164;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-87 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 166;
+}
+.rectangle-88 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 165;
+  border-radius: 10px;
+}
+.rectangle-89 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 171;
+  border-radius: 5px;
+}
+.price-8a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 172;
+}
+.vector-8b {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/NorQStvXQB.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 173;
+}
+.frame-8c {
+  position: absolute;
+  width: 307px;
+  height: 326px;
+  top: 0;
+  left: 958px;
+  background: linear-gradient(180deg, #228019, #89cc82);
+  z-index: 175;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.download-8d {
+  position: relative;
+  width: 167px;
+  height: 167px;
+  margin: 24px 0 0 70px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/BkyjJFFJJz.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 186;
+  border-radius: 13px;
+}
+.cabbage {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 0 0 0 118px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 179;
+}
+.group-8e {
+  position: relative;
+  width: 75px;
+  height: 22px;
+  margin: 36px 0 0 119px;
+  font-size: 0px;
+  z-index: 180;
+  overflow: visible auto;
+  border-radius: 5px;
+}
+.add-to-cart-8f {
+  display: block;
+  position: relative;
+  height: 12px;
+  margin: 5px 0 0 3px;
+  color: #ffffff;
+  font-family: Inter, var(--default-font-family);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 12px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 182;
+}
+.rectangle-90 {
+  position: absolute;
+  width: 75px;
+  height: 22px;
+  top: 0;
+  left: 0;
+  background: #4ee793;
+  z-index: 181;
+  border-radius: 5px;
+}
+.group-91 {
+  position: relative;
+  width: 111px;
+  height: 34px;
+  margin: 7px 0 0 98px;
+  font-size: 0px;
+  z-index: 176;
+  overflow: visible auto;
+  border-radius: 10px;
+}
+.more-info-92 {
+  display: block;
+  position: relative;
+  height: 19px;
+  margin: 6px 0 0 19px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 178;
+}
+.rectangle-93 {
+  position: absolute;
+  width: 111px;
+  height: 34px;
+  top: 0;
+  left: 0;
+  background: #22a75e;
+  z-index: 177;
+  border-radius: 10px;
+}
+.rectangle-94 {
+  position: absolute;
+  width: 72px;
+  height: 22px;
+  top: 217px;
+  left: 120px;
+  background: #40d4b7;
+  z-index: 183;
+  border-radius: 5px;
+}
+.price-95 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 17px;
+  top: 219px;
+  left: 134px;
+  color: #fff8f8;
+  font-family: Inter, var(--default-font-family);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 16.943px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 184;
+}
+.vector-96 {
+  position: absolute;
+  width: 3.01%;
+  height: 3.1%;
+  top: 68.4%;
+  left: 40.72%;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/r6UhcO0xuU.png)
+    no-repeat center;
+  background-size: 100% 100%;
+  z-index: 185;
+}
+.rectangle-97 {
+  position: absolute;
+  width: 1440px;
+  height: 2755px;
+  top: 0;
+  left: 0;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-08/FUSNakWBg2.png)
+    no-repeat center;
+  background-size: cover;
+}

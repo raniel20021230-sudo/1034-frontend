@@ -1,0 +1,440 @@
+﻿
+:root {
+  --default-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Ubuntu, "Helvetica Neue", Helvetica, Arial, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft Yahei UI", "Microsoft Yahei",
+    "Source Han Sans CN", sans-serif;
+}
+
+.main-container {
+  overflow: hidden;
+}
+
+.main-container,
+.main-container * {
+  box-sizing: border-box;
+}
+
+input,
+select,
+textarea,
+button {
+  outline: 0;
+}
+
+* {
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.main-container {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #ffffff;
+  overflow: hidden;
+  min-height: 100vh;
+}
+.flex-row-cb {
+  position: relative;
+  width: 1303px;
+  height: 54px;
+  margin: 41px 0 0 57px;
+  z-index: 16;
+}
+.rectangle {
+  position: absolute;
+  width: 99px;
+  height: 44px;
+  top: 0;
+  left: 1204px;
+  background: #0dcdd3;
+  z-index: 16;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rectangle:hover {
+  background: #0ab5bb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+.admin {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 24px;
+  top: 10px;
+  left: 13px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 24px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 18;
+}
+.frame {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: 10px;
+  position: absolute;
+  width: 78px;
+  height: 44px;
+  top: 10px;
+  left: 0;
+  padding: 10px 10px 10px 10px;
+  background: #52b3b4;
+  z-index: 13;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.frame:hover {
+  background: #3a9a9b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.arrow-left-fill {
+  flex-shrink: 0;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-06/UGBcmQ2Tf7.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 14;
+  cursor: pointer;
+}
+
+.arrow-left-fill:hover {
+  transform: scale(1.15) rotate(-5deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+.round-home {
+  flex-shrink: 0;
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-06/LsDCsYfKEw.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 15;
+  cursor: pointer;
+}
+
+.round-home:hover {
+  transform: scale(1.15) rotate(5deg);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+.frame-1 {
+  position: relative;
+  width: 630px;
+  height: 672px;
+  margin: 62px 0 0 385px;
+  background: #d0fec9;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 13px;
+  box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.25);
+}
+.login-or {
+  position: relative;
+  width: 38px;
+  height: 30px;
+  margin: 168px 0 0 287px;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14.523px;
+  text-align: left;
+  text-overflow: initial;
+  white-space: nowrap;
+  z-index: 2;
+}
+.login-2 {
+  position: relative;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14.523px;
+  text-align: left;
+}
+.or {
+  position: relative;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 14.523px;
+  text-align: left;
+}
+.empty-space {
+  position: relative;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14.523px;
+  text-align: left;
+}
+.create-account {
+  display: block;
+  position: relative;
+  height: 15px;
+  margin: 0 0 0 259px;
+  color: #0066cc;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14.523px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.create-account:hover {
+  color: #0052a3;
+  text-decoration: underline;
+}
+.email {
+  display: block;
+  position: relative;
+  height: 15px;
+  margin: 24px 0 0 194px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14.523px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 6;
+}
+
+#loginEmail {
+  position: relative;
+  width: 261px;
+  height: 37px;
+  margin: 0 0 0 184px;
+  z-index: 4;
+  background: #a8d3dc !important;
+  border: 2px solid #7db9c3 !important;
+  border-radius: 10px !important;
+  padding: 8px 12px !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+  color: #000 !important;
+}
+
+#loginEmail:focus {
+  background: #8cc9d7 !important;
+  border-color: #52b3b4 !important;
+  box-shadow: 0 0 0 3px rgba(82, 179, 180, 0.1) !important;
+}
+
+#loginEmail::placeholder {
+  color: #666 !important;
+}
+.rectangle-3 {
+  position: relative;
+  width: 261px;
+  height: 37px;
+  margin: 0 0 0 184px;
+  z-index: 4;
+}
+
+.rectangle-4 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: #a8d3dc;
+  z-index: 5;
+  border-radius: 10px;
+}
+.password-label {
+  display: block;
+  position: relative;
+  height: 15px;
+  margin: 39px 0 0 194px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14.523px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 8;
+}
+
+#loginPassword {
+  position: relative;
+  width: 261px;
+  height: 37px;
+  margin: 0 0 0 184px;
+  background: #a8d3dc !important;
+  z-index: 7;
+  border-radius: 10px !important;
+  border: 2px solid #7db9c3 !important;
+  padding: 8px 12px !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+  color: #000 !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 4px 12px rgba(82, 179, 180, 0.15) !important;
+}
+
+#loginPassword:focus {
+  background: #8cc9d7 !important;
+  border-color: #52b3b4 !important;
+  box-shadow: 0 0 0 3px rgba(82, 179, 180, 0.1) !important;
+  transform: translateY(-2px) !important;
+}
+
+#loginPassword::placeholder {
+  color: #666 !important;
+}
+
+.rectangle-5 {
+  position: relative;
+  width: 261px;
+  height: 37px;
+  margin: 0 0 0 184px;
+  background: #a8d3dc !important;
+  z-index: 7;
+  border-radius: 10px !important;
+  border: 2px solid #7db9c3 !important;
+  padding: 8px 12px !important;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: 14px !important;
+  color: #000 !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+  box-shadow: 0 4px 12px rgba(82, 179, 180, 0.15) !important;
+}
+
+.rectangle-5:focus {
+  background: #8cc9d7 !important;
+  border-color: #52b3b4 !important;
+  box-shadow: 0 0 0 3px rgba(82, 179, 180, 0.1) !important;
+  transform: translateY(-2px) !important;
+}
+
+.rectangle-5::placeholder {
+  color: #666 !important;
+}
+.check-box {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 410px;
+  left: 194px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-06/eEScGgf4CL.png)
+    no-repeat center;
+  background-size: cover;
+  z-index: 11;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.check-box:hover {
+  filter: brightness(1.1);
+  transform: scale(1.05);
+}
+.remember-me {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 15px;
+  top: 411px;
+  left: 210px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14.523px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 12;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.remember-me:hover {
+  color: #333;
+  text-decoration: underline;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+.rounded-rectangle {
+  position: absolute;
+  width: 261px;
+  height: 37px;
+  top: 428px;
+  left: 184px;
+  background: #7db9c3;
+  z-index: 9;
+  border-radius: 10px;
+  border: 2px solid #52b3b4;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  color: #000;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(125, 185, 195, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.rounded-rectangle:hover {
+  background: #52b3b4;
+  border-color: #3a9a9b;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+.rounded-rectangle:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+.sign-in {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  position: absolute;
+  height: 15px;
+  top: 440px;
+  left: 295px;
+  color: #000000;
+  font-family: Inter, var(--default-font-family);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 14.523px;
+  text-align: left;
+  white-space: nowrap;
+  z-index: 10;
+  cursor: pointer;
+  pointer-events: none;
+}
+.b {
+  position: absolute;
+  width: 1862px;
+  height: 1024px;
+  top: 0;
+  left: -211px;
+  background: url(https://codia-f2c.s3.us-west-1.amazonaws.com/image/2026-03-06/80mTxeMiSA.png)
+    no-repeat center;
+  background-size: cover;
+}
+
+
